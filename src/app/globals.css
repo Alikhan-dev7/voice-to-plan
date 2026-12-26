@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --surface-muted: #edf2f0;
+  --fg: #13201d;
+  --fg-muted: #52635e;
+  --border: #dce4e1;
+  --accent: #0f766e;
+  --accent-hover: #0c625b;
+  --accent-soft: #e6f4f1;
+  --accent-fg: #ffffff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-border: #fde68a;
+}
+
+.dark {
+  --bg: #0e1413;
+  --surface: #151d1b;
+  --surface-muted: #1c2724;
+  --fg: #ecf2f0;
+  --fg-muted: #93a6a0;
+  --border: #25332f;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-soft: #112f2c;
+  --accent-fg: #06211e;
+  --danger: #f87171;
+  --danger-soft: #311717;
+  --warn-bg: #2a2110;
+  --warn-fg: #fcd34d;
+  --warn-border: #5c481c;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.12;
+  }
+}
+
+.record-pulse {
+  animation: gentle-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-pulse,
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
